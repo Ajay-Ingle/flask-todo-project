@@ -35,7 +35,7 @@ def api_data():
 # ----------------------------
 # 2️⃣ Form Route
 # ----------------------------
-@app.route('/', methods=["GET", "POST"])
+@app.route('/form', methods=["GET", "POST"])
 def form():
     if request.method == "POST":
         try:
