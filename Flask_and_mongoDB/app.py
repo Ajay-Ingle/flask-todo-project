@@ -58,17 +58,22 @@ def form():
 def success():
     return render_template("success.html")
 
-@app.route("/submittodoitem", methods=["POST"])
-def submit_todo():
-    itemName = request.form.get("itemName")
-    itemDescription = request.form.get("itemDescription")
-
-    collection.insert_one({
-        "itemName": itemName,
-        "itemDescription": itemDescription
-    })
-
-    return "Item Saved!"
+@app.route('/submittodoitem', methods=["POST"])
+def submit_todo_item():
+    try:
+        # Extract itemName and itemDescription from the POST request
+        item_name = request.form["itemName"]
+        item_desc = request.form["itemDescription"]
+        # Store in MongoDB under a 'todos' collection
+        todo_collection = db["todos"]
+        todo_collection.insert_one({
+            "itemName": item_name,
+            "itemDescription": item_desc
+        })
+        # Redirect back to the todo page or return success
+        return redirect(url_for("todo"))
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
     app.run(debug=True)
